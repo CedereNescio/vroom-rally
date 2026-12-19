@@ -495,6 +495,10 @@ function buildFallback(key) {
 
 function normalizeGLTF(scene, key, targetHeight) {
   const wrapper = new THREE.Group();
+  // Kenney Car Kit faces +Z; align to fallback's -Z convention (RallyCar rotates PI to +Z)
+  if (key === 'rally-car') {
+    scene.rotation.y = Math.PI;
+  }
   wrapper.add(scene);
 
   const box = new THREE.Box3().setFromObject(scene);
@@ -516,7 +520,7 @@ function normalizeGLTF(scene, key, targetHeight) {
       if (child.material) {
         child.material = child.material.clone();
         child.material.flatShading = true;
-        if (key === 'rally-car' && child.name.toLowerCase().includes('body')) {
+        if (key === 'rally-car' && !child.material.map && child.name.toLowerCase().includes('body')) {
           child.material.color.setHex(0x1f5fd6);
         }
         child.material.needsUpdate = true;
@@ -537,10 +541,11 @@ async function tryLoadGLB(loader, key, entry) {
     const magic = new DataView(buf).getUint32(0, true);
     if (magic !== 0x46546c67) return null;
 
+    const resourcePath = entry.path.slice(0, entry.path.lastIndexOf('/') + 1);
     return await new Promise((resolve) => {
       loader.parse(
         buf,
-        '',
+        resourcePath,
         (gltf) => resolve(normalizeGLTF(gltf.scene, key, entry.targetHeight)),
         () => resolve(null)
       );

@@ -243,6 +243,13 @@ body {
   border-color: rgba(255, 255, 255, 0.25);
 }
 
+.finish-credit {
+  margin-top: 14px;
+  font-size: 11px;
+  color: rgba(203, 213, 225, 0.65);
+  letter-spacing: 0.03em;
+}
+
 @media (max-width: 600px) {
   #hud-timer {
     font-size: 22px;

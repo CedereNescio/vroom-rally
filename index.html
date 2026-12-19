@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Vroom Rally</title>
+  </head>
+  <body>
+    <canvas id="game"></canvas>
+
+    <!-- HUD: strictly 3 elements (Stage Timer, Navigator Pop-up, Speedometer) -->
+    <div id="hud-timer" class="hud-panel" aria-label="Stage timer">00:00.0</div>
+
+    <div id="hud-pacenote" class="pacenote hidden" aria-live="polite">
+      <div id="pacenote-icon" class="pacenote-icon"></div>
+      <div id="pacenote-label" class="pacenote-label"></div>
+    </div>
+
+    <div id="hud-speedo" class="hud-panel" aria-label="Speedometer">
+      <span id="speed-value">0</span>
+      <span class="speed-unit">KM/H</span>
+      <div class="speed-bar"><div id="speed-fill"></div></div>
+    </div>
+
+    <!-- Finish overlay: final time + Restart Stage & Toggle Weather -->
+    <div id="finish-overlay" class="finish-overlay hidden">
+      <div class="finish-card">
+        <div class="finish-checkers"></div>
+        <div class="finish-time" id="finish-time">00:00.0</div>
+        <div class="finish-actions">
+          <button id="btn-restart" type="button">Restart Stage</button>
+          <button id="btn-weather" type="button">Weather: Sunny</button>
+        </div>
+      </div>
+    </div>
+
+    <script type="module" src="./src/main.js"></script>
+  </body>
+</html>
